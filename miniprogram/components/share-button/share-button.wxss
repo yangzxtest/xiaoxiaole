@@ -1,0 +1,56 @@
+/* components/share-button/share-button.wxss */
+.share-btn-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.share-btn-wrap::after {
+  border: none;
+}
+
+.share-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: var(--spacing-sm);
+}
+
+.share-text {
+  font-size: var(--font-md);
+  color: var(--color-primary);
+}
+
+.default-style {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  border-radius: var(--radius-full);
+}
+
+.default-style .share-text {
+  color: #fff;
+  font-weight: 600;
+}
+
+.card-style {
+  flex-direction: column;
+  padding: var(--spacing-md);
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+}
+
+.card-style .share-icon {
+  width: 56rpx;
+  height: 56rpx;
+  margin-right: 0;
+  margin-bottom: var(--spacing-xs);
+}
+
+.card-style .share-text {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}

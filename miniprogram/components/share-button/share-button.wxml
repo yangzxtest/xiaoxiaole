@@ -1,0 +1,9 @@
+<!-- components/share-button/share-button.wxml - 分享按钮组件 -->
+<button
+  class="share-btn-wrap {{type === 'card' ? 'card-style' : 'default-style'}}"
+  open-type="share"
+  data-from="{{from}}"
+>
+  <image wx:if="{{iconSrc}}" class="share-icon" src="{{iconSrc}}" mode="aspectFit" />
+  <text class="share-text">{{text}}</text>
+</button>

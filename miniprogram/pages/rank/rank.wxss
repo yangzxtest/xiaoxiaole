@@ -1,0 +1,169 @@
+/* pages/rank/rank.wxss v2 */
+
+/* 本地数据提示 */
+.local-notice {
+  margin: 0 var(--spacing-lg) var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background-color: rgba(243, 156, 18, 0.1);
+  border: 1rpx solid rgba(243, 156, 18, 0.2);
+  border-radius: var(--radius-md);
+}
+
+.local-notice-text {
+  font-size: var(--font-xs);
+  color: var(--color-warning);
+}
+
+/* Tab */
+.rank-tabs {
+  display: flex;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-full);
+  padding: 6rpx;
+  margin: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+.rank-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: var(--font-md);
+  color: var(--text-secondary);
+  border-radius: var(--radius-full);
+  transition: all 0.3s;
+}
+
+.rank-tab.active {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 列表 */
+.rank-list {
+  padding: 0 var(--spacing-lg);
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md);
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.rank-item.top-rank {
+  background: linear-gradient(135deg, rgba(233, 69, 96, 0.15), rgba(83, 52, 131, 0.15));
+}
+
+.rank-number {
+  width: 60rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.rank-medal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  font-size: var(--font-sm);
+  font-weight: 800;
+  color: #fff;
+}
+
+.medal-1 { background: linear-gradient(135deg, #ffd700, #ffb800); }
+.medal-2 { background: linear-gradient(135deg, #c0c0c0, #a8a8a8); }
+.medal-3 { background: linear-gradient(135deg, #cd7f32, #b87333); }
+
+.rank-text {
+  font-size: var(--font-md);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* 头像 */
+.rank-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  margin: 0 var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.rank-avatar-placeholder {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(233, 69, 96, 0.3), rgba(83, 52, 131, 0.3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.rank-avatar-text {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: #fff;
+}
+
+.my-avatar {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+}
+
+.rank-name {
+  flex: 1;
+  font-size: var(--font-md);
+  color: var(--text-primary);
+}
+
+.rank-score {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--color-warning);
+}
+
+/* 我的排名 */
+.my-rank {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom));
+  background-color: var(--bg-card);
+  border-top: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+/* 加载中 */
+.rank-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid var(--bg-card);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: var(--spacing-sm);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-text {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}

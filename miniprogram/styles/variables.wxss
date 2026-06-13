@@ -1,0 +1,48 @@
+/* styles/variables.wxss - 设计变量 */
+page {
+  /* 主色调 - 游戏感深色系 */
+  --color-primary: #e94560;
+  --color-secondary: #0f3460;
+  --color-accent: #533483;
+  --color-success: #4ecca3;
+  --color-warning: #ffc947;
+  --color-danger: #ff6b6b;
+
+  /* 背景色 */
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-card: #0f3460;
+  --bg-overlay: rgba(0, 0, 0, 0.6);
+
+  /* 文字色 */
+  --text-primary: #ffffff;
+  --text-secondary: #8b8b9e;
+  --text-muted: #5c5c7a;
+
+  /* 间距 */
+  --spacing-xs: 8rpx;
+  --spacing-sm: 16rpx;
+  --spacing-md: 24rpx;
+  --spacing-lg: 32rpx;
+  --spacing-xl: 48rpx;
+
+  /* 圆角 */
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-full: 999rpx;
+
+  /* 字号 */
+  --font-xs: 22rpx;
+  --font-sm: 26rpx;
+  --font-md: 30rpx;
+  --font-lg: 36rpx;
+  --font-xl: 44rpx;
+  --font-xxl: 56rpx;
+
+  /* 阴影 */
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20rpx rgba(233, 69, 96, 0.4);
+}

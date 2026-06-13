@@ -1,0 +1,395 @@
+/* pages/result/result.wxss - 消消乐结果页 v4（星级 + 社交） */
+.result-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: var(--spacing-xl);
+  background: radial-gradient(ellipse at center, #1a1a2e 0%, #0f0f23 100%);
+}
+
+/* 状态标识 */
+.status-badge {
+  padding: var(--spacing-sm) var(--spacing-xl);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--spacing-lg);
+}
+
+.status-pass {
+  background: linear-gradient(135deg, #4CAF50, #6BCB77);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.status-record {
+  background: linear-gradient(135deg, #ffd700, #ff6b35);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.status-fail {
+  background: linear-gradient(135deg, #888, #666);
+}
+
+.status-text {
+  font-size: var(--font-lg);
+  font-weight: 800;
+  color: #1a1a2e;
+  letter-spacing: 4rpx;
+}
+
+.level-display {
+  margin-bottom: var(--spacing-md);
+}
+
+.level-text {
+  font-size: var(--font-lg);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* ========== 星级评价 ========== */
+.stars-display {
+  display: flex;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+}
+
+.star-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  transition: all 0.3s;
+}
+
+.star-symbol {
+  font-size: 64rpx;
+  color: #555;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.star-earned .star-symbol {
+  color: #FFD700;
+  text-shadow: 0 0 20rpx rgba(255, 215, 0, 0.6);
+}
+
+.star-pop .star-symbol {
+  animation: starPopIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes starPopIn {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  50% { transform: scale(1.4) rotate(10deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.star-label {
+  font-size: 18rpx;
+  color: var(--text-muted);
+}
+
+.star-earned .star-label {
+  color: #FFD700;
+}
+
+.star-empty .star-symbol {
+  opacity: 0.3;
+}
+
+/* ========== 分数 ========== */
+.score-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+.score-label {
+  font-size: var(--font-md);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.score-number {
+  font-size: 120rpx;
+  font-weight: 900;
+  color: var(--color-warning);
+  text-shadow: 0 0 30rpx rgba(255, 201, 71, 0.5);
+  transition: all 0.5s ease;
+}
+
+.score-pass {
+  color: var(--color-success);
+  text-shadow: 0 0 30rpx rgba(107, 203, 119, 0.5);
+}
+
+.score-target {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+  margin-top: var(--spacing-xs);
+}
+
+/* 双倍标识 */
+.double-badge {
+  background: linear-gradient(135deg, #E94560, #F39C12);
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-full);
+  margin-top: var(--spacing-xs);
+  animation: doublePulse 1.2s ease-in-out infinite;
+}
+
+.double-badge-text {
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 2rpx;
+}
+
+@keyframes doublePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* ========== 社交挑战对比 ========== */
+.challenge-compare {
+  width: 100%;
+  margin-bottom: var(--spacing-lg);
+  background: linear-gradient(180deg, rgba(233, 69, 96, 0.08), rgba(155, 89, 182, 0.08));
+  border: 2rpx solid rgba(233, 69, 96, 0.2);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.compare-header {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.06);
+}
+
+.compare-title {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.compare-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+  gap: var(--spacing-xl);
+}
+
+.compare-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  min-width: 140rpx;
+}
+
+.compare-name {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.compare-score {
+  font-size: 48rpx;
+  font-weight: 900;
+  color: var(--color-warning);
+}
+
+.compare-my-score {
+  color: var(--color-primary);
+}
+
+.compare-vs {
+  font-size: var(--font-xl);
+  font-weight: 900;
+  color: var(--text-muted);
+}
+
+.compare-result {
+  padding: var(--spacing-md);
+  text-align: center;
+}
+
+.compare-win { background: rgba(107, 203, 119, 0.1); }
+.compare-lose { background: rgba(233, 69, 96, 0.08); }
+.compare-draw { background: rgba(255, 230, 109, 0.08); }
+
+.compare-result-text {
+  font-size: var(--font-md);
+  font-weight: 700;
+}
+
+.compare-win .compare-result-text { color: var(--color-success); }
+.compare-lose .compare-result-text { color: var(--color-primary); }
+.compare-draw .compare-result-text { color: var(--color-warning); }
+
+/* ========== 双倍得分卡片 ========== */
+.double-score-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(233, 69, 96, 0.12), rgba(243, 156, 18, 0.12));
+  border: 2rpx solid rgba(233, 69, 96, 0.3);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-lg);
+  animation: cardGlow 2s ease-in-out infinite;
+}
+
+.double-score-card:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+@keyframes cardGlow {
+  0%, 100% { border-color: rgba(233, 69, 96, 0.3); box-shadow: none; }
+  50% { border-color: rgba(233, 69, 96, 0.6); box-shadow: 0 0 20rpx rgba(233, 69, 96, 0.15); }
+}
+
+.double-score-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.double-icon { font-size: 48rpx; }
+
+.double-score-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.double-score-title {
+  font-size: var(--font-lg);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.double-score-desc {
+  font-size: var(--font-xs);
+  color: var(--color-warning);
+  margin-top: 4rpx;
+}
+
+.double-score-btn {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: linear-gradient(135deg, #E94560, #F39C12);
+  border-radius: var(--radius-full);
+}
+
+.double-score-btn-text {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: #fff;
+}
+
+/* 统计网格 */
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  width: 100%;
+  margin-bottom: var(--spacing-lg);
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 42%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-lg);
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+}
+
+.stat-value {
+  font-size: var(--font-xl);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.stat-eliminated { color: #FF6B6B; }
+.stat-combo      { color: var(--color-success); }
+.stat-moves      { color: #4ECDC4; }
+.stat-avg        { color: #F39C12; }
+
+.stat-label {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+/* 操作按钮 */
+.action-buttons { width: 100%; }
+.play-again-btn { width: 100%; margin-bottom: var(--spacing-lg); }
+
+.secondary-actions {
+  display: flex;
+  justify-content: space-around;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: none;
+  border: none;
+}
+
+.action-item::after { border: none; }
+
+.action-text {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.share-btn {
+  background: none !important;
+  padding: var(--spacing-sm) var(--spacing-md) !important;
+  line-height: inherit !important;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ========== 广告加载遮罩 ========== */
+.ad-loading-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+}
+
+.ad-loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.ad-loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.ad-loading-text {
+  font-size: var(--font-md);
+  color: rgba(255, 255, 255, 0.8);
+}

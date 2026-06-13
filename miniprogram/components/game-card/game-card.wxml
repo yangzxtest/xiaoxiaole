@@ -1,0 +1,8 @@
+<!-- components/game-card/game-card.wxml -->
+<view class="game-card" bindtap="onTap">
+  <image class="game-cover" src="{{game.coverUrl}}" mode="aspectFill" />
+  <view class="game-info">
+    <text class="game-name">{{game.name}}</text>
+    <text class="game-players">{{game.playerCount || 0}}人在玩</text>
+  </view>
+</view>

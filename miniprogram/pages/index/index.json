@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "game-card": "/components/game-card/game-card"
+  },
+  "enablePullDownRefresh": true,
+  "navigationBarTitleText": "游戏中心"
+}

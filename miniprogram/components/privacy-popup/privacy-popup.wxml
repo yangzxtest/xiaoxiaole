@@ -1,0 +1,52 @@
+<!-- components/privacy-popup/privacy-popup.wxml -->
+<view wx:if="{{show}}" class="privacy-overlay" catchtouchmove="preventMove">
+  <view class="privacy-modal">
+    <view class="privacy-header">
+      <text class="privacy-icon">🛡️</text>
+      <text class="privacy-title">用户隐私保护提示</text>
+    </view>
+
+    <view class="privacy-body">
+      <text class="privacy-desc">
+        感谢你使用开心消消乐！在你使用本小程序之前，请仔细阅读：
+      </text>
+
+      <view class="privacy-items">
+        <view class="privacy-item">
+          <text class="privacy-item-icon">📋</text>
+          <view class="privacy-item-content">
+            <text class="privacy-item-title">个人信息</text>
+            <text class="privacy-item-desc">我们将使用你的头像和昵称来展示你的游戏档案和排行榜信息</text>
+          </view>
+        </view>
+        <view class="privacy-item">
+          <text class="privacy-item-icon">📊</text>
+          <view class="privacy-item-content">
+            <text class="privacy-item-title">游戏数据</text>
+            <text class="privacy-item-desc">你的游戏成绩和进度将保存到云端，用于排行榜和成就系统</text>
+          </view>
+        </view>
+        <view class="privacy-item">
+          <text class="privacy-item-icon">📢</text>
+          <view class="privacy-item-content">
+            <text class="privacy-item-title">广告服务</text>
+            <text class="privacy-item-desc">为提供免费游戏体验，我们会在游戏中展示广告，可能使用设备标识符进行个性化推荐</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{apiDesc}}" class="privacy-api-notice">
+        <text class="privacy-api-text">当前操作需要：{{apiDesc}}</text>
+      </view>
+    </view>
+
+    <view class="privacy-footer">
+      <button class="btn-reject" bindtap="onReject">拒绝</button>
+      <button class="btn-accept" bindtap="onAccept">同意并继续</button>
+    </view>
+
+    <view class="privacy-link" bindtap="viewPolicy">
+      <text class="privacy-link-text">查看《隐私政策》完整内容</text>
+    </view>
+  </view>
+</view>

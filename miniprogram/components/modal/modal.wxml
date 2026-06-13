@@ -1,0 +1,22 @@
+<!-- components/modal/modal.wxml - 通用弹窗组件 -->
+<view class="modal-mask {{visible ? 'show' : ''}}" wx:if="{{visible}}" bindtap="onMaskTap">
+  <view class="modal-container" catchtap="preventBubble">
+    <view class="modal-header" wx:if="{{title}}">
+      <text class="modal-title">{{title}}</text>
+    </view>
+    <view class="modal-body">
+      <slot></slot>
+    </view>
+    <view class="modal-footer">
+      <button
+        wx:if="{{showCancel}}"
+        class="modal-btn modal-btn-cancel"
+        bindtap="onCancel"
+      >{{cancelText}}</button>
+      <button
+        class="modal-btn modal-btn-confirm"
+        bindtap="onConfirm"
+      >{{confirmText}}</button>
+    </view>
+  </view>
+</view>

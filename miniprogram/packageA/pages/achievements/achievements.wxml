@@ -1,0 +1,30 @@
+<!-- pages/achievements/achievements.wxml -->
+<view class="achievements-container">
+  <!-- 总进度 -->
+  <view class="progress-header">
+    <text class="progress-text">已解锁 {{progress.unlocked}} / {{progress.total}}</text>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progress.total > 0 ? (progress.unlocked / progress.total * 100) : 0}}%"></view>
+    </view>
+  </view>
+
+  <!-- 成就列表 -->
+  <view class="achievement-list">
+    <view wx:for="{{list}}" wx:key="id"
+      class="achievement-item {{item.unlocked ? 'achievement-unlocked' : 'achievement-locked'}}">
+      <view class="achievement-icon-wrap">
+        <text class="achievement-icon">{{item.icon}}</text>
+      </view>
+      <view class="achievement-info">
+        <text class="achievement-name">{{item.name}}</text>
+        <text class="achievement-desc">{{item.desc}}</text>
+      </view>
+      <view wx:if="{{item.unlocked}}" class="achievement-status">
+        <text class="status-check">✓</text>
+      </view>
+      <view wx:else class="achievement-status">
+        <text class="status-lock">🔒</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "share-button": "/components/share-button/share-button"
+  },
+  "navigationBarTitleText": "游戏结果",
+  "disableScroll": true
+}

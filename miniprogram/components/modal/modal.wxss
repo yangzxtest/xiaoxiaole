@@ -1,0 +1,73 @@
+/* components/modal/modal.wxss */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--bg-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.modal-mask.show {
+  opacity: 1;
+}
+
+.modal-container {
+  width: 580rpx;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-sm);
+  text-align: center;
+}
+
+.modal-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.modal-body {
+  padding: var(--spacing-md) var(--spacing-lg);
+  color: var(--text-secondary);
+  font-size: var(--font-md);
+  line-height: 1.6;
+}
+
+.modal-footer {
+  display: flex;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: var(--spacing-md) 0;
+  font-size: var(--font-md);
+  line-height: 1;
+}
+
+.modal-btn::after {
+  border: none;
+}
+
+.modal-btn-cancel {
+  color: var(--text-secondary);
+  border-right: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-btn-confirm {
+  color: var(--color-primary);
+  font-weight: 600;
+}

@@ -1,0 +1,365 @@
+<!-- pages/game/game.wxml - 开心消消乐 v6（道具 + 障碍 + 社交） -->
+<view class="game-container">
+  <!-- 加载态 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+  </view>
+
+  <!-- 游戏就绪 -->
+  <view wx:elif="{{gameState === 'ready'}}" class="game-ready">
+    <view class="game-logo">
+      <view class="logo-icon">
+        <view class="logo-grid">
+          <view class="logo-cell lc-red"></view>
+          <view class="logo-cell lc-blue"></view>
+          <view class="logo-cell lc-yellow"></view>
+          <view class="logo-cell lc-green"></view>
+          <view class="logo-cell lc-purple"></view>
+          <view class="logo-cell lc-orange"></view>
+          <view class="logo-cell lc-yellow"></view>
+          <view class="logo-cell lc-red"></view>
+          <view class="logo-cell lc-blue"></view>
+        </view>
+      </view>
+    </view>
+    <text class="game-name">开心消消乐</text>
+
+    <view class="level-info">
+      <text class="level-badge">第 {{level}} 关</text>
+      <text class="level-label">{{levelInfo.label}}</text>
+    </view>
+
+    <view class="level-target">
+      <text class="target-text">目标分数: {{targetScore}}</text>
+      <text class="target-text">限时: {{levelInfo.timeLimit}}秒</text>
+    </view>
+
+    <!-- 社交挑战提示 -->
+    <view wx:if="{{challengeScore > 0}}" class="challenge-banner">
+      <text class="challenge-icon">⚔️</text>
+      <text class="challenge-text">{{challengerName}}挑战了 {{challengeScore}} 分，来超越吧！</text>
+    </view>
+
+    <!-- 关卡障碍提示 -->
+    <view wx:if="{{levelInfo.obstacles}}" class="obstacle-hint">
+      <text class="obstacle-hint-icon">🧊</text>
+      <text class="obstacle-hint-text">本关含障碍方块</text>
+    </view>
+
+    <text class="game-rule">交换相邻方块，使三个或以上相同颜色连成一线即可消除。\n4连生成条纹方块，5连生成彩虹方块！\n连击消除可获得更高倍率得分！</text>
+    <button class="btn-primary start-btn" bindtap="startGame">开始游戏</button>
+  </view>
+
+  <!-- 游戏进行中 -->
+  <view wx:elif="{{gameState === 'playing' || gameState === 'paused'}}" class="game-playing">
+    <!-- 顶部信息栏 -->
+    <view class="game-hud">
+      <view class="hud-item">
+        <text class="hud-label">关卡</text>
+        <text class="hud-value level-value">{{level}}</text>
+      </view>
+      <view class="hud-item hud-score">
+        <text class="hud-label">分数</text>
+        <text class="hud-value score-value">{{score}}</text>
+        <text class="hud-target">/ {{targetScore}}</text>
+      </view>
+      <view class="hud-item" wx:if="{{combo > 1}}">
+        <text class="hud-label">连击</text>
+        <text class="hud-value combo-value">x{{combo}}</text>
+      </view>
+      <view class="hud-item">
+        <text class="hud-label">时间</text>
+        <text class="hud-value time-value {{timeLeft <= 10 ? 'time-warning' : ''}}">{{timeLeft}}s</text>
+      </view>
+    </view>
+
+    <!-- 挑战分数对比 -->
+    <view wx:if="{{challengeScore > 0}}" class="challenge-bar">
+      <text class="challenge-label">挑战: {{challengeScore}}分</text>
+      <view class="challenge-progress">
+        <view class="challenge-fill" style="width: {{score >= challengeScore ? 100 : (score / challengeScore * 100)}}%"></view>
+      </view>
+      <text wx:if="{{score >= challengeScore}}" class="challenge-beat">已超越!</text>
+    </view>
+
+    <!-- 进度条 -->
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{score >= targetScore ? 100 : (score / targetScore * 100)}}%"></view>
+      <view wx:if="{{score >= targetScore}}" class="progress-star">★</view>
+    </view>
+
+    <!-- 游戏棋盘 -->
+    <view class="board-wrapper {{screenShake ? 'board-shaking' : ''}}">
+      <view
+        class="board {{propMode ? 'board-prop-mode' : ''}}"
+        style="{{screenShake ? 'animation: boardShake 0.3s ease;' : ''}}"
+      >
+        <view
+          wx:for="{{cells}}"
+          wx:key="id"
+          class="cell {{item.isEmpty && !item.isStone ? 'cell-empty' : ''}} {{selectedCell.r === item.r && selectedCell.c === item.c ? 'cell-selected' : ''}} {{eliminatedSet[item.id] ? 'cell-eliminating' : ''}} {{hintCells[0].r === item.r && hintCells[0].c === item.c ? 'cell-hint' : ''}} {{hintCells[1].r === item.r && hintCells[1].c === item.c ? 'cell-hint' : ''}} {{shakeCell.r === item.r && shakeCell.c === item.c ? 'cell-shake' : ''}} {{propMode ? 'cell-prop-target' : ''}} {{brokenIceCells[item.id] ? 'cell-ice-break' : ''}} {{brokenChainCells[item.id] ? 'cell-chain-break' : ''}} {{swipeFrom.r === item.r && swipeFrom.c === item.c ? 'cell-swiping' : ''}}"
+          style="{{swipeFrom.r === item.r && swipeFrom.c === item.c ? 'transform: translate(' + swipeOffsetX + 'rpx, ' + swipeOffsetY + 'rpx);' : ''}}"
+          data-r="{{item.r}}"
+          data-c="{{item.c}}"
+        >
+          <!-- 石头障碍 -->
+          <view wx:if="{{item.isStone}}" class="obstacle-stone">
+            <view class="stone-texture"></view>
+          </view>
+
+          <!-- 冰块障碍（包裹在方块外面） -->
+          <view wx:elif="{{item.isIce && item.type >= 0}}" class="gem-with-ice">
+            <view class="gem gem-type-{{item.type}} {{item.isSpecial ? 'gem-special' : ''}} {{item.special === 'line_h' ? 'gem-line-h' : ''}} {{item.special === 'line_v' ? 'gem-line-v' : ''}} {{item.special === 'bomb' ? 'gem-bomb' : ''}} {{item.special === 'rainbow' ? 'gem-rainbow' : ''}}">
+              <view class="gem-shine"></view>
+              <view wx:if="{{item.special === 'line_h'}}" class="special-icon special-line-h">
+                <view class="line-h-bar"></view><view class="line-h-bar"></view><view class="line-h-bar"></view>
+              </view>
+              <view wx:elif="{{item.special === 'line_v'}}" class="special-icon special-line-v">
+                <view class="line-v-bar"></view><view class="line-v-bar"></view><view class="line-v-bar"></view>
+              </view>
+              <view wx:elif="{{item.special === 'bomb'}}" class="special-icon special-bomb">✦</view>
+              <view wx:elif="{{item.special === 'rainbow'}}" class="special-icon special-rainbow">★</view>
+            </view>
+            <view class="ice-overlay ice-hp-{{item.iceHP || 1}}"></view>
+          </view>
+
+          <!-- 锁链障碍 -->
+          <view wx:elif="{{item.isChain && item.type >= 0}}" class="gem-with-chain">
+            <view class="gem gem-type-{{item.type}} {{item.isSpecial ? 'gem-special' : ''}} {{item.special === 'line_h' ? 'gem-line-h' : ''}} {{item.special === 'line_v' ? 'gem-line-v' : ''}} {{item.special === 'bomb' ? 'gem-bomb' : ''}} {{item.special === 'rainbow' ? 'gem-rainbow' : ''}}">
+              <view class="gem-shine"></view>
+              <view wx:if="{{item.special === 'line_h'}}" class="special-icon special-line-h">
+                <view class="line-h-bar"></view><view class="line-h-bar"></view><view class="line-h-bar"></view>
+              </view>
+              <view wx:elif="{{item.special === 'line_v'}}" class="special-icon special-line-v">
+                <view class="line-v-bar"></view><view class="line-v-bar"></view><view class="line-v-bar"></view>
+              </view>
+              <view wx:elif="{{item.special === 'bomb'}}" class="special-icon special-bomb">✦</view>
+              <view wx:elif="{{item.special === 'rainbow'}}" class="special-icon special-rainbow">★</view>
+            </view>
+            <view class="chain-overlay">⛓</view>
+          </view>
+
+          <!-- 普通方块 -->
+          <view wx:elif="{{!item.isEmpty && item.type >= 0 && item.special === 'none'}}" class="gem gem-type-{{item.type}}">
+            <view class="gem-shine"></view>
+          </view>
+          <view wx:elif="{{!item.isEmpty && item.special === 'line_h'}}" class="gem gem-type-{{item.type}} gem-special gem-line-h">
+            <view class="gem-shine"></view>
+            <view class="special-icon special-line-h">
+              <view class="line-h-bar"></view><view class="line-h-bar"></view><view class="line-h-bar"></view>
+            </view>
+          </view>
+          <view wx:elif="{{!item.isEmpty && item.special === 'line_v'}}" class="gem gem-type-{{item.type}} gem-special gem-line-v">
+            <view class="gem-shine"></view>
+            <view class="special-icon special-line-v">
+              <view class="line-v-bar"></view><view class="line-v-bar"></view><view class="line-v-bar"></view>
+            </view>
+          </view>
+          <view wx:elif="{{!item.isEmpty && item.special === 'bomb'}}" class="gem gem-type-{{item.type}} gem-special gem-bomb">
+            <view class="gem-shine"></view>
+            <view class="special-icon special-bomb">✦</view>
+          </view>
+          <view wx:elif="{{!item.isEmpty && item.special === 'rainbow'}}" class="gem gem-rainbow gem-special">
+            <view class="gem-shine"></view>
+            <view class="special-icon special-rainbow">★</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 触摸交互层 — 全尺寸 overlay 覆盖棋盘，确保真机滑动可靠 -->
+      <view
+        class="touch-overlay"
+        catchtouchstart="onOverlayTouchStart"
+        catchtouchmove="onOverlayTouchMove"
+        catchtouchend="onOverlayTouchEnd"
+        catchtouchcancel="onOverlayTouchCancel"
+      ></view>
+
+      <!-- 飘字层 -->
+      <view class="score-pop-layer">
+        <view
+          wx:for="{{scorePops}}"
+          wx:key="id"
+          class="score-pop"
+          style="left: {{item.c * 85 + 12}}rpx; top: {{item.r * 85 + 12}}rpx; color: {{item.color}}; font-size: {{item.fontSize || 36}}rpx;"
+        >{{item.text}}</view>
+      </view>
+
+      <!-- 粒子层 -->
+      <view class="particle-layer">
+        <view
+          wx:for="{{particles}}"
+          wx:key="id"
+          class="particle particle-{{item.type}}"
+          style="left: {{item.c * 85 + 35}}rpx; top: {{item.r * 85 + 35}}rpx; --px: {{item.x}}rpx; --py: {{item.y}}rpx; --size: {{item.size}}rpx; --color: {{item.color}}; --duration: {{item.duration}}s; --delay: {{item.delay}}s;"
+        ></view>
+      </view>
+
+      <!-- 特效层 -->
+      <view class="fx-layer">
+        <view
+          wx:for="{{specialEffects}}"
+          wx:key="index"
+          class="fx fx-{{item.type}}"
+          style="left: {{item.c * 85 + 35}}rpx; top: {{item.r * 85 + 35}}rpx;"
+        ></view>
+      </view>
+
+      <!-- 连击发光 -->
+      <view wx:if="{{glowEffect}}" class="glow-overlay glow-{{glowEffect.intensity > 0.6 ? 'strong' : 'weak'}}" style="--glow-color: {{glowEffect.color}};"></view>
+
+      <!-- 连击大字 Good / Great / Amazing -->
+      <view wx:if="{{comboLabel}}" class="combo-label" style="color: {{comboLabel.color}};">{{comboLabel.text}}</view>
+
+      <!-- 道具选择模式提示 -->
+      <view wx:if="{{propMode}}" class="prop-mode-hint">
+        <text class="prop-mode-text">{{propMode === 'bombHammer' ? '💣 点击要炸毁的位置' : '🌈 点击要消除颜色的方块'}}</text>
+        <view class="prop-mode-cancel" bindtap="cancelPropMode">取消</view>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="game-actions">
+      <view class="action-btn" bindtap="showHint">
+        <text class="action-icon">💡</text>
+        <text class="action-label">提示{{hintFreeUsed < 2 ? '' : '📺'}}</text>
+      </view>
+      <view class="action-btn" bindtap="togglePropPanel">
+        <text class="action-icon">🎒</text>
+        <text class="action-label">道具</text>
+      </view>
+      <view class="action-btn" bindtap="toggleSound">
+        <text class="action-icon">{{soundEnabled ? '🔊' : '🔇'}}</text>
+        <text class="action-label">{{soundEnabled ? '音效' : '静音'}}</text>
+      </view>
+      <view class="action-btn" bindtap="togglePause">
+        <text class="action-icon">⏸</text>
+        <text class="action-label">暂停</text>
+      </view>
+    </view>
+
+    <!-- 道具面板 -->
+    <view wx:if="{{showPropPanel}}" class="prop-panel">
+      <view class="prop-panel-header">
+        <text class="prop-panel-title">道具背包</text>
+        <view class="prop-panel-close" bindtap="closePropPanel">✕</view>
+      </view>
+      <view class="prop-panel-list">
+        <view class="prop-item {{propInventory.shuffle > 0 ? '' : 'prop-empty'}}" bindtap="onUseProp" data-prop-id="shuffle">
+          <text class="prop-icon">🔀</text>
+          <view class="prop-info">
+            <text class="prop-name">洗牌卡</text>
+            <text class="prop-count">x{{propInventory.shuffle || 0}}</text>
+          </view>
+        </view>
+        <view class="prop-item {{propInventory.addTime > 0 ? '' : 'prop-empty'}}" bindtap="onUseProp" data-prop-id="addTime">
+          <text class="prop-icon">⏱</text>
+          <view class="prop-info">
+            <text class="prop-name">加时卡</text>
+            <text class="prop-count">x{{propInventory.addTime || 0}}</text>
+          </view>
+        </view>
+        <view class="prop-item {{propInventory.bombHammer > 0 ? '' : 'prop-empty'}}" bindtap="onUseProp" data-prop-id="bombHammer">
+          <text class="prop-icon">💣</text>
+          <view class="prop-info">
+            <text class="prop-name">炸弹锤</text>
+            <text class="prop-count">x{{propInventory.bombHammer || 0}}</text>
+          </view>
+        </view>
+        <view class="prop-item {{propInventory.rainbowHammer > 0 ? '' : 'prop-empty'}}" bindtap="onUseProp" data-prop-id="rainbowHammer">
+          <text class="prop-icon">🌈</text>
+          <view class="prop-info">
+            <text class="prop-name">彩虹锤</text>
+            <text class="prop-count">x{{propInventory.rainbowHammer || 0}}</text>
+          </view>
+        </view>
+        <view class="prop-item {{propInventory.undoStep > 0 ? '' : 'prop-empty'}}" bindtap="onUseProp" data-prop-id="undoStep">
+          <text class="prop-icon">↩</text>
+          <view class="prop-info">
+            <text class="prop-name">悔棋卡</text>
+            <text class="prop-count">x{{propInventory.undoStep || 0}}</text>
+          </view>
+        </view>
+      </view>
+      <text class="prop-panel-tip">道具不足？观看广告即可获得</text>
+    </view>
+  </view>
+
+  <!-- 暂停遮罩 -->
+  <view wx:if="{{gameState === 'paused' && !showReviveModal}}" class="pause-overlay">
+    <text class="pause-text">游戏暂停</text>
+    <button class="btn-primary" bindtap="togglePause">继续游戏</button>
+  </view>
+
+  <!-- 续命弹窗 -->
+  <view wx:if="{{showReviveModal}}" class="revive-overlay">
+    <view class="revive-modal">
+      <view class="revive-icon"><text class="revive-icon-text">⏰</text></view>
+      <text class="revive-title">时间到！</text>
+      <text class="revive-subtitle">还差 {{targetScore - score}} 分达标</text>
+      <view class="revive-reward">
+        <view class="reward-badge">
+          <text class="reward-icon">🎬</text>
+          <text class="reward-text">看视频 +{{15}}秒</text>
+        </view>
+        <text class="reward-note">观看广告即可获得额外时间继续游戏</text>
+      </view>
+      <button class="btn-revive-ad" bindtap="onReviveByAd" disabled="{{showAdLoading}}">
+        <text wx:if="{{showAdLoading && adType === 'revive'}}" class="btn-loading">加载中...</text>
+        <text wx:else>看视频 续命 +{{15}}秒</text>
+      </button>
+      <view class="revive-refuse" bindtap="onRefuseRevive">
+        <text class="revive-refuse-text">放弃，结束本局</text>
+      </view>
+      <text class="revive-count">本局剩余续命: {{2 - reviveUsed}}次</text>
+    </view>
+  </view>
+
+  <!-- 广告加载遮罩 -->
+  <view wx:if="{{showAdLoading}}" class="ad-loading-overlay">
+    <view class="ad-loading-content">
+      <view class="ad-loading-spinner"></view>
+      <text class="ad-loading-text">广告加载中...</text>
+    </view>
+  </view>
+
+  <!-- 通关撒花 -->
+  <view wx:if="{{confetti.length > 0}}" class="confetti-layer">
+    <view
+      wx:for="{{confetti}}"
+      wx:key="id"
+      class="confetti-piece"
+      style="left: {{item.x}}rpx; --target-y: {{item.targetY}}rpx; --rotation: {{item.rotationSpeed}}deg; --sway: {{item.swayAmount}}rpx; --sway-speed: {{item.swaySpeed}}s; width: {{item.size}}rpx; height: {{item.size * 0.6}}rpx; background-color: {{item.color}}; animation-duration: {{item.duration}}s; animation-delay: {{item.delay}}s;"
+    ></view>
+  </view>
+
+  <!-- 新手引导遮罩 -->
+  <view wx:if="{{showTutorial}}" class="tutorial-overlay">
+    <view class="tutorial-card">
+      <text class="tutorial-icon">{{tutorialSteps[tutorialStep].id === 'welcome' ? '🎮' : tutorialSteps[tutorialStep].id === 'select' ? '👆' : tutorialSteps[tutorialStep].id === 'swap' ? '🔄' : tutorialSteps[tutorialStep].id === 'special' ? '✨' : tutorialSteps[tutorialStep].id === 'combo' ? '⚡' : '🎯'}}</text>
+      <text class="tutorial-title">{{tutorialSteps[tutorialStep].title}}</text>
+      <text class="tutorial-desc">{{tutorialSteps[tutorialStep].desc}}</text>
+      <view class="tutorial-progress">
+        <view wx:for="{{tutorialSteps}}" wx:key="id"
+          class="tutorial-dot {{index <= tutorialStep ? 'dot-active' : ''}}"></view>
+      </view>
+      <view class="tutorial-actions">
+        <view class="tutorial-skip" bindtap="onTutorialSkip">
+          <text class="tutorial-skip-text">跳过</text>
+        </view>
+        <button class="btn-primary tutorial-next" bindtap="onTutorialNext">
+          {{tutorialStep >= tutorialSteps.length - 1 ? '开始游戏' : '下一步'}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 隐私协议弹窗 -->
+  <privacy-popup
+    wx:if="{{showPrivacyPopup}}"
+    show="{{showPrivacyPopup}}"
+    apiDesc="{{privacyDesc}}"
+    bind:accept="onPrivacyAccept"
+    bind:reject="onPrivacyReject"
+  />
+</view>

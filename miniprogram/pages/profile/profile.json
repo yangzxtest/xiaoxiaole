@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "modal": "/components/modal/modal"
+  },
+  "navigationBarTitleText": "我的",
+  "enablePullDownRefresh": false,
+  "backgroundColor": "#1a1a2e"
+}

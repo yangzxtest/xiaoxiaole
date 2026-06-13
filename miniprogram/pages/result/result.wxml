@@ -1,0 +1,133 @@
+<!-- pages/result/result.wxml - 消消乐结果页 v4（星级 + 社交对比） -->
+<view class="result-container">
+  <!-- 过关标识 -->
+  <view wx:if="{{passed}}" class="status-badge status-pass">
+    <text class="status-text">关卡通过!</text>
+  </view>
+  <view wx:elif="{{isNewRecord}}" class="status-badge status-record">
+    <text class="status-text">NEW RECORD!</text>
+  </view>
+  <view wx:else class="status-badge status-fail">
+    <text class="status-text">挑战失败</text>
+  </view>
+
+  <!-- 关卡 & 分数 -->
+  <view class="level-display">
+    <text class="level-text">第 {{level}} 关</text>
+  </view>
+
+  <!-- 星级评价 -->
+  <view class="stars-display">
+    <view class="star-item {{stars >= 1 ? 'star-earned' : 'star-empty'}} {{stars >= 1 && starAnimPhase >= 1 ? 'star-pop' : ''}}">
+      <text class="star-symbol">★</text>
+      <text class="star-label">达标</text>
+    </view>
+    <view class="star-item {{stars >= 2 ? 'star-earned' : 'star-empty'}} {{stars >= 2 && starAnimPhase >= 2 ? 'star-pop' : ''}}">
+      <text class="star-symbol">★</text>
+      <text class="star-label">1.5x</text>
+    </view>
+    <view class="star-item {{stars >= 3 ? 'star-earned' : 'star-empty'}} {{stars >= 3 && starAnimPhase >= 3 ? 'star-pop' : ''}}">
+      <text class="star-symbol">★</text>
+      <text class="star-label">2x</text>
+    </view>
+  </view>
+
+  <view class="score-display">
+    <text class="score-label">本局得分</text>
+    <text class="score-number {{passed ? 'score-pass' : ''}}">{{score}}</text>
+    <!-- 双倍标识 -->
+    <view wx:if="{{scoreDoubled}}" class="double-badge">
+      <text class="double-badge-text">x2 翻倍</text>
+    </view>
+    <text class="score-target">目标 {{bestScore}}</text>
+  </view>
+
+  <!-- 社交挑战对比 -->
+  <view wx:if="{{challengeScore > 0}}" class="challenge-compare">
+    <view class="compare-header">
+      <text class="compare-title">⚔️ 挑战结果</text>
+    </view>
+    <view class="compare-body">
+      <view class="compare-side">
+        <text class="compare-name">{{challengerName}}</text>
+        <text class="compare-score">{{challengeScore}}</text>
+      </view>
+      <text class="compare-vs">VS</text>
+      <view class="compare-side compare-me">
+        <text class="compare-name">我</text>
+        <text class="compare-score compare-my-score">{{score}}</text>
+      </view>
+    </view>
+    <view wx:if="{{score > challengeScore}}" class="compare-result compare-win">
+      <text class="compare-result-text">🎉 挑战成功！你赢了！</text>
+    </view>
+    <view wx:elif="{{score < challengeScore}}" class="compare-result compare-lose">
+      <text class="compare-result-text">💪 再接再厉！差 {{challengeScore - score}} 分</text>
+    </view>
+    <view wx:else class="compare-result compare-draw">
+      <text class="compare-result-text">🤝 势均力敌！</text>
+    </view>
+  </view>
+
+  <!-- 双倍得分广告入口 -->
+  <view wx:if="{{canDoubleScore && !scoreDoubled}}" class="double-score-card" bindtap="onDoubleScore">
+    <view class="double-score-left">
+      <text class="double-icon">🎬</text>
+      <view class="double-score-info">
+        <text class="double-score-title">得分翻倍</text>
+        <text class="double-score-desc">观看视频，{{originalScore}}分 → {{originalScore * 2}}分</text>
+      </view>
+    </view>
+    <view class="double-score-btn">
+      <text class="double-score-btn-text">看视频</text>
+    </view>
+  </view>
+
+  <!-- 统计网格 -->
+  <view class="stats-grid">
+    <view class="stat-card">
+      <text class="stat-value stat-eliminated">{{eliminated}}</text>
+      <text class="stat-label">消除方块</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value stat-combo">x{{maxCombo}}</text>
+      <text class="stat-label">最大连击</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value stat-moves">{{moves}}</text>
+      <text class="stat-label">交换步数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value stat-avg">{{avgScore}}</text>
+      <text class="stat-label">每步得分</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <!-- 过关：下一关 -->
+    <button wx:if="{{passed}}" class="btn-primary play-again-btn" bindtap="playNextLevel">下一关</button>
+    <!-- 失败：再试一次 -->
+    <button wx:else class="btn-primary play-again-btn" bindtap="playAgain">再试一次</button>
+
+    <view class="secondary-actions">
+      <view class="action-item" bindtap="viewRank">
+        <text class="action-text">排行榜</text>
+      </view>
+      <view class="action-item" bindtap="goHome">
+        <text class="action-text">选关</text>
+      </view>
+      <button class="action-item share-btn" open-type="share">
+        <text class="action-text">{{passed ? '炫耀' : '求助'}}</text>
+      </button>
+    </view>
+  </view>
+</view>
+
+<!-- 广告加载遮罩 -->
+<view wx:if="{{showAdLoading}}" class="ad-loading-overlay">
+  <view class="ad-loading-content">
+    <view class="ad-loading-spinner"></view>
+    <text class="ad-loading-text">广告加载中...</text>
+  </view>
+</view>

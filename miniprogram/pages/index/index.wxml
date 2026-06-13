@@ -1,0 +1,68 @@
+<!-- pages/index/index.wxml - 首页 v4 -->
+<view class="container">
+  <!-- 头部 -->
+  <view class="home-header">
+    <text class="home-title">开心消消乐</text>
+    <text class="home-subtitle">第 {{maxUnlocked}} 关已解锁</text>
+  </view>
+
+  <!-- 签到提示条 -->
+  <view wx:if="{{needCheckin}}" class="checkin-banner" bindtap="goToCheckin">
+    <text class="checkin-banner-icon">📅</text>
+    <text class="checkin-banner-text">今日未签到，点击领取奖励！</text>
+    <text class="checkin-banner-arrow">▸</text>
+  </view>
+
+  <!-- 快速开始 -->
+  <view class="quick-start" bindtap="quickStart">
+    <view class="quick-start-content">
+      <text class="quick-start-label">继续游戏</text>
+      <text class="quick-start-level">第 {{maxUnlocked}} 关</text>
+    </view>
+    <view class="quick-start-btn">
+      <text class="quick-start-arrow">▸</text>
+    </view>
+  </view>
+
+  <!-- 每日挑战入口 -->
+  <view class="daily-challenge-card" bindtap="goToDailyChallenge">
+    <view class="daily-left">
+      <text class="daily-icon">🎯</text>
+      <view class="daily-info">
+        <text class="daily-title">每日挑战</text>
+        <text class="daily-desc">全球统一棋盘，和好友比比谁更厉害</text>
+      </view>
+    </view>
+    <text class="daily-arrow">▸</text>
+  </view>
+
+  <!-- 关卡选择标题 -->
+  <view class="section-header">
+    <text class="section-title">选择关卡</text>
+    <view class="section-right-info">
+      <text class="section-achievements" bindtap="goToCheckin">🏆 {{achievementProgress.unlocked}}/{{achievementProgress.total}}</text>
+      <text class="section-info">已解锁 {{maxUnlocked}}/50</text>
+    </view>
+  </view>
+
+  <!-- 关卡网格 -->
+  <scroll-view scroll-y class="level-scroll">
+    <view class="level-grid">
+      <view
+        wx:for="{{levels}}"
+        wx:key="level"
+        class="level-item {{item.unlocked ? '' : 'level-locked'}} {{item.level === maxUnlocked ? 'level-current' : ''}}"
+        bindtap="onLevelTap"
+        data-level="{{item.level}}"
+      >
+        <text class="level-number">{{item.level}}</text>
+        <text class="level-difficulty">{{item.label}}</text>
+        <view wx:if="{{item.unlocked && item.stars > 0}}" class="level-stars">
+          <text class="star {{n < item.stars ? 'star-filled' : ''}}" wx:for="{{3}}" wx:for-index="n" wx:key="n">★</text>
+        </view>
+        <view wx:elif="{{!item.unlocked}}" class="level-lock">🔒</view>
+        <view wx:elif="{{item.level === maxUnlocked}}" class="level-new">NEW</view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,62 @@
+<!-- pages/rank/rank.wxml v2 -->
+<view class="container">
+  <!-- 本地数据提示 -->
+  <view wx:if="{{useLocalData}}" class="local-notice">
+    <text class="local-notice-text">当前为本地排行，联网后显示在线排行</text>
+  </view>
+
+  <!-- Tab 切换 -->
+  <view class="rank-tabs">
+    <view
+      class="rank-tab {{currentTab === 'today' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="today"
+    >今日</view>
+    <view
+      class="rank-tab {{currentTab === 'week' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="week"
+    >本周</view>
+    <view
+      class="rank-tab {{currentTab === 'all' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="all"
+    >总榜</view>
+  </view>
+
+  <!-- 排行列表 -->
+  <view wx:if="{{!loading}}" class="rank-list">
+    <view wx:for="{{ranks}}" wx:key="rank" class="rank-item {{item.rank <= 3 ? 'top-rank' : ''}}">
+      <view class="rank-number">
+        <text wx:if="{{item.rank <= 3}}" class="rank-medal medal-{{item.rank}}">{{item.rank}}</text>
+        <text wx:else class="rank-text">{{item.rank}}</text>
+      </view>
+      <view wx:if="{{item.avatarUrl}}" class="rank-avatar-wrap">
+        <image class="rank-avatar" src="{{item.avatarUrl}}" />
+      </view>
+      <view wx:else class="rank-avatar-placeholder">
+        <text class="rank-avatar-text">{{item.nickName[0]}}</text>
+      </view>
+      <text class="rank-name">{{item.nickName}}</text>
+      <text class="rank-score">{{item.bestScore}} 分</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="rank-loading">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 我的排名 -->
+  <view wx:if="{{myRank && !loading}}" class="my-rank safe-bottom">
+    <view class="rank-number">
+      <text class="rank-text">{{myRank.rank}}</text>
+    </view>
+    <view class="rank-avatar-placeholder my-avatar">
+      <text class="rank-avatar-text">我</text>
+    </view>
+    <text class="rank-name">我</text>
+    <text class="rank-score">{{myRank.bestScore}} 分</text>
+  </view>
+</view>

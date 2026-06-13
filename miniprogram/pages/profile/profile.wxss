@@ -1,0 +1,367 @@
+/* pages/profile/profile.wxss - 个人中心 v3 */
+.profile-container {
+  min-height: 100vh;
+  padding: var(--spacing-lg);
+  padding-bottom: calc(var(--spacing-xl) + env(safe-area-inset-bottom));
+}
+
+/* ========== 用户卡片 ========== */
+.user-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-xl) 0;
+}
+
+.user-avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 4rpx solid var(--color-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.user-name {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.login-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.default-avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.avatar-icon { font-size: 64rpx; color: var(--text-muted); }
+.login-text { font-size: var(--font-md); color: var(--color-primary); }
+
+/* ========== 通用区块卡片 ========== */
+.section-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.section-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.section-icon { font-size: 32rpx; }
+.section-title-text { font-size: var(--font-lg); font-weight: 700; color: var(--text-primary); }
+
+.section-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.section-value { font-size: var(--font-md); color: var(--text-secondary); }
+.section-arrow { font-size: var(--font-md); color: var(--text-muted); }
+
+/* ========== 签到卡片 ========== */
+.checkin-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checkin-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.checkin-icon { font-size: 48rpx; }
+
+.checkin-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.checkin-title {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.checkin-desc {
+  font-size: var(--font-sm);
+  color: var(--color-warning);
+  margin-top: 4rpx;
+}
+
+.checkin-done { color: var(--color-success); }
+
+.checkin-right {
+  display: flex;
+  align-items: center;
+}
+
+.checkin-btn {
+  padding: var(--spacing-sm) var(--spacing-xl);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: #fff;
+  font-size: var(--font-md);
+  font-weight: 700;
+  border-radius: var(--radius-full);
+}
+
+.checkin-btn-done {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+/* ========== 成就进度 ========== */
+.achievement-bar {
+  height: 8rpx;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-bottom: var(--spacing-md);
+}
+
+.achievement-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-warning));
+  border-radius: 4rpx;
+  transition: width 0.5s ease;
+}
+
+.recent-achievements {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.recent-achievement {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 6rpx 16rpx;
+  background-color: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-full);
+}
+
+.recent-icon { font-size: 24rpx; }
+.recent-name { font-size: var(--font-xs); color: var(--text-secondary); }
+
+/* ========== 统计网格 ========== */
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-sm);
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-md);
+}
+
+.stat-value {
+  font-size: var(--font-xl);
+  font-weight: 800;
+  color: var(--color-warning);
+}
+
+.stat-label {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+  margin-top: 4rpx;
+}
+
+/* ========== 签到弹窗 ========== */
+.checkin-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.checkin-modal {
+  width: 680rpx;
+  background: linear-gradient(180deg, #2a1a3e, #1a1a2e);
+  border-radius: 32rpx;
+  padding: var(--spacing-xl);
+  border: 2rpx solid rgba(233, 69, 96, 0.3);
+  animation: modalSlideUp 0.35s ease;
+}
+
+@keyframes modalSlideUp {
+  from { transform: translateY(100rpx); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.checkin-modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.checkin-modal-title {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #fff;
+}
+
+.checkin-modal-sub {
+  font-size: var(--font-sm);
+  color: var(--color-warning);
+  margin-top: 4rpx;
+}
+
+/* 7天签到日历 */
+.checkin-week {
+  display: flex;
+  gap: 6rpx;
+  margin-bottom: var(--spacing-lg);
+}
+
+.checkin-day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-sm) 0;
+  background-color: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-md);
+  position: relative;
+  transition: all 0.3s;
+}
+
+.day-done {
+  background-color: rgba(107, 203, 119, 0.1);
+  border: 1rpx solid rgba(107, 203, 119, 0.2);
+}
+
+.day-today {
+  border: 2rpx solid var(--color-primary);
+  background-color: rgba(233, 69, 96, 0.08);
+}
+
+.day-label {
+  font-size: 16rpx;
+  color: var(--text-muted);
+  margin-bottom: 4rpx;
+}
+
+.day-icon {
+  font-size: 24rpx;
+  margin-bottom: 2rpx;
+}
+
+.day-reward {
+  font-size: 14rpx;
+  color: var(--text-secondary);
+}
+
+.day-check {
+  position: absolute;
+  top: 4rpx;
+  right: 4rpx;
+  width: 24rpx;
+  height: 24rpx;
+  background-color: var(--color-success);
+  color: #fff;
+  font-size: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* 签到奖励动画 */
+.checkin-anim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  animation: rewardPop 0.5s ease;
+}
+
+@keyframes rewardPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.checkin-anim-icon { font-size: 80rpx; margin-bottom: var(--spacing-sm); }
+
+.checkin-anim-text {
+  font-size: var(--font-xl);
+  font-weight: 800;
+  color: var(--color-warning);
+}
+
+/* 签到操作 */
+.checkin-modal-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.checkin-do-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: var(--font-lg);
+}
+
+.checkin-already {
+  padding: var(--spacing-md);
+}
+
+.checkin-already-text {
+  font-size: var(--font-lg);
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.checkin-close {
+  padding: var(--spacing-sm);
+}
+
+.checkin-close:active { opacity: 0.7; }
+
+.checkin-close-text {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}

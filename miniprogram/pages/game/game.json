@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "modal": "/components/modal/modal",
+    "privacy-popup": "/components/privacy-popup/privacy-popup"
+  },
+  "navigationBarTitleText": "游戏",
+  "disableScroll": true,
+  "pageOrientation": "portrait"
+}

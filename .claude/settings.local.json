@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash: npm install",
+      "Bash: npm *",
+      "Bash: ls",
+      "Bash: cat",
+      "Bash: mkdir",
+      "Bash: pwd",
+      "Bash: cd",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch"
+    ]
+  }
+}
